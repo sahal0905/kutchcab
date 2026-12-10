@@ -499,7 +499,7 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
 </div></footer>
 
 <div class="bar" id="bar">
-  <a class="c js-call" href="#">Call</a>
+  <a class="c js-call" data-btn="bar" href="#">Call</a>
   <a class="ww" href="#book" id="barGo">Get my price →</a>
 </div>
 <a class="waf js-wa" data-btn="float" href="#" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.05c0 2 .52 3.96 1.52 5.68L.6 23.3l5.7-1.5a11.3 11.3 0 0 0 5.74 1.47h.01c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.33-8.04z"/></svg></a>
@@ -516,8 +516,11 @@ const qs=new URLSearchParams(location.search),track={};
 ['gclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{let v=qs.get(k);try{v=v||sessionStorage.getItem(k);if(v)sessionStorage.setItem(k,v)}catch(e){}if(v)track[k]=v});
 const wa=m=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(m);
 const fire=(e,x)=>{window.dataLayer=window.dataLayer||[];dataLayer.push(Object.assign({event:e},x||{}));const AW={form_submit:'Gu0WCKrnx8kdEN3Pq7JF',whatsapp_click:'APazCK3nx8kdEN3Pq7JF',call_click:'jNU_CLDnx8kdEN3Pq7JF'};if(window.gtag){gtag('event',e==='form_submit'?'generate_lead':e,x||{});if(AW[e])gtag('event','conversion',{send_to:'AW-18627618781/'+AW[e],value:1.0,currency:'INR'})}};
-const send=(sheet,o)=>{if(!CONFIG.sheetUrl)return;const fd=new FormData();fd.append('sheet',sheet);Object.entries(Object.assign({},o,track)).forEach(([k,v])=>fd.append(k,v));fetch(CONFIG.sheetUrl,{method:'POST',body:fd,mode:'no-cors'}).catch(()=>{})};
-$$('.js-call').forEach(a=>{a.href="tel:+"+CONFIG.phone;a.addEventListener('click',()=>{fire('call_click');send('clicks',{type:'call'})})});
+const GEO=(()=>{try{const c=sessionStorage.getItem('kc_geo');if(c)return Promise.resolve(JSON.parse(c))}catch(e){}return Promise.race([fetch('https://ipapi.co/json/').then(r=>r.json()).then(j=>{const g={city:j.city||'',state:j.region||'',country:j.country_name||''};try{sessionStorage.setItem('kc_geo',JSON.stringify(g))}catch(e){}return g}),new Promise(r=>setTimeout(()=>r({}),2500))]).catch(()=>({}))})();
+track.device=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop';track.page=location.pathname;
+const send=(sheet,o)=>{if(!CONFIG.sheetUrl)return;GEO.then(g=>post(sheet,Object.assign({},o,g)))};
+const post=(sheet,o)=>{const fd=new FormData();fd.append('sheet',sheet);Object.entries(Object.assign({},o,track)).forEach(([k,v])=>fd.append(k,v));fetch(CONFIG.sheetUrl,{method:'POST',body:fd,mode:'no-cors'}).catch(()=>{})};
+$$('.js-call').forEach(a=>{a.href="tel:+"+CONFIG.phone;a.addEventListener('click',()=>{fire('call_click');send('clicks',{type:'call',button:a.dataset.btn||'page'})})});
 $$('.js-phone-text').forEach(a=>a.textContent=CONFIG.phoneText);
 $$('.js-wa').forEach(a=>{const m="Hi KutchCab, I want a price for a Kutch trip.";a.href=wa(m);a.target="_blank";a.rel="noopener";a.addEventListener('click',()=>{fire('whatsapp_click',{button:a.dataset.btn||'page'});send('clicks',{type:'whatsapp',button:a.dataset.btn||'page'})})});
 
