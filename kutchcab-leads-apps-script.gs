@@ -3,6 +3,7 @@
 var SHEET_ID = '1Ux7PMEHzYwH9Q84wp_pBlDkIBIPplBHJ4HjjMepcSaQ'; // KutchCab Leads
 var TABS = { leads: 'Leads', partial: 'Partial Leads', clicks: 'WhatsApp & Call Clicks' };
 var FIRST = ['Time (IST)', 'Status'];
+var ALERT_TO = 'sahalkhatri09@gmail.com,karanmehta3902@gmail.com'; // new lead emails
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -33,10 +34,36 @@ function doPost(e) {
       return /^[=+\-@]/.test(v) ? "'" + v : v; // stop formula injection
     });
     sh.appendRow(row);
+    if (tab === 'Leads') alertLead(p, now, ss.getUrl());
     return ContentService.createTextOutput('ok');
   } finally {
     lock.releaseLock();
   }
+}
+
+function alertLead(p, now, url) {
+  try {
+    var lines = [
+      'Name: ' + (p.name || ''),
+      'Phone: +91 ' + (p.phone || '') + '   (WhatsApp: https://wa.me/91' + (p.phone || '') + ')',
+      'Trip: ' + (p.type || '') + ', ' + (p.days || '') + ' days, ' + (p.pax || '') + ' travellers',
+      'Car: ' + (p.car || ''),
+      'Pickup: ' + (p.pickup || '') + '   Start: ' + (p.date || ''),
+      'Places: ' + (p.places || ''),
+      p.custom ? 'Note: ' + p.custom : '',
+      '',
+      'Source: ' + (p.utm_source || (p.gclid ? 'Google Ads' : 'direct')) + (p.utm_term ? ', keyword: ' + p.utm_term : ''),
+      'Received: ' + now + ' IST',
+      '',
+      'All leads: ' + url
+    ].filter(function (l, i) { return l !== '' || i > 6; });
+    MailApp.sendEmail({
+      to: ALERT_TO,
+      subject: 'New KutchCab lead: ' + (p.name || '') + ', ' + (p.pax || '') + ' pax, ' + (p.date || ''),
+      body: lines.join('\n'),
+      name: 'KutchCab Leads'
+    });
+  } catch (err) { console.error(err); }
 }
 
 function doGet() {
