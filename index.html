@@ -76,6 +76,10 @@ img{display:block;max-width:100%}
 .car b{display:block;font-size:13px}
 .car span{font-size:11px;color:var(--mut);font-weight:600}
 .car[aria-checked=true]{border-color:var(--ink);background:#fff8dc}
+.chips .other{border-style:dashed;color:var(--red)}
+.f.custom{display:none;margin-top:8px}
+.f.custom.on{display:flex}
+.f textarea{border:0;outline:0;background:none;font:500 14.5px "Plus Jakarta Sans",sans-serif;color:var(--ink);padding:2px 0;width:100%;resize:none}
 .car[disabled]{opacity:.35;cursor:not-allowed}
 .carline{font-size:13px;color:var(--mut);margin:2px 2px 0}
 .carline b{color:var(--ink)}
@@ -325,6 +329,7 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
         <div class="pane" data-step="2">
           <div class="lb">Where do you want to go?</div>
           <div class="chips" id="chips"></div>
+          <label class="f custom" id="customF"><small>Custom plan (optional)</small><textarea id="custom" rows="2" maxlength="300" placeholder="e.g. Lakhpat fort, hotel pickup at 6 am, need child seat"></textarea></label>
           <div class="lb">Car <em class="hint" id="carHint"></em></div>
           <div class="cars" id="cars" role="radiogroup" aria-label="Car"></div>
           <div class="nav2"><button class="back" type="button" data-next="1">← Back</button><button class="go" type="button" data-next="3">Next: get price <span aria-hidden="true">→</span></button></div>
@@ -491,7 +496,9 @@ $$('.js-wa').forEach(a=>{const m="Hi KutchCab, I want a price for a Kutch trip."
 const PLACES=["White Rann","Kalo Dungar","Road to Heaven","Dholavira","Mandvi","Mata no Madh","Bhuj local","Bhujodi","Narayan Sarovar"];
 const S={t:'tour',days:3,pax:4,car:null,auto:true,step:1,places:new Set(["White Rann","Kalo Dungar"])};
 const CARS=[{id:'Dzire',sub:'4 seats',max:3,cap:4},{id:'Ertiga',sub:'6 seats',max:6,cap:6},{id:'Innova Crysta',sub:'7 seats',max:7,cap:7},{id:'Tempo Traveller',sub:'12 to 17',max:99,cap:17}];
-$('#chips').innerHTML=PLACES.map(p=>`<button type="button" data-p="${p}">${p}</button>`).join('');
+$('#chips').innerHTML=PLACES.map(p=>`<button type="button" data-p="${p}">${p}</button>`).join('')+'<button type="button" id="otherBtn" class="other">✎ Something else</button>';
+$('#otherBtn').onclick=()=>{$('#customF').classList.add('on');$('#custom').focus()};
+$('#custom').addEventListener('input',()=>render());
 $('#cars').innerHTML=CARS.map(c=>`<button type="button" class="car" role="radio" data-c="${c.id}"><b>${c.id}</b><span>${c.sub}</span></button>`).join('');
 const PRI=["White Rann","Dholavira","Road to Heaven","Kalo Dungar","Mandvi","Mata no Madh","Narayan Sarovar","Bhujodi","Bhuj local"];
 const short={"White Rann":"WHITE RANN","Kalo Dungar":"KALO DUNGAR","Road to Heaven":"HEAVEN","Dholavira":"DHOLAVIRA","Mandvi":"MANDVI","Mata no Madh":"MADH","Bhuj local":"BHUJ","Bhujodi":"BHUJODI","Narayan Sarovar":"SAROVAR"};
@@ -512,7 +519,7 @@ function render(){
   $('#tkDays').textContent=S.days+(S.days>1?' DAYS':' DAY');
   $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===S.step));
   $$('.prog li').forEach(l=>{const g=+l.dataset.g;l.classList.toggle('on',g===S.step);l.classList.toggle('done',g<S.step)});
-  $('#sum').innerHTML=`<b>${TYPE[S.t]}</b> · ${fmt(dt.value)} · ${S.days} day${S.days>1?'s':''} · ${S.pax} people<br><b>${S.car}</b> · ${ps.join(', ')||'Places: not sure yet'} <button type="button" data-next="1">Edit</button>`;
+  $('#sum').innerHTML=`<b>${TYPE[S.t]}</b> · ${fmt(dt.value)} · ${S.days} day${S.days>1?'s':''} · ${S.pax} people<br><b>${S.car}</b> · ${ps.join(', ')||'Places: not sure yet'}${$('#custom').value.trim()?'<br>✎ '+$('#custom').value.trim().replace(/</g,'&lt;'):''} <button type="button" data-next="1">Edit</button>`;
 }
 function go(n){S.step=n;render();fire('step_'+n);const tk=$('#book').getBoundingClientRect();if(tk.top<0||tk.top>innerHeight*.4)$('#book').scrollIntoView({behavior:'smooth',block:'start'});if(n===3)setTimeout(()=>$('#name').focus({preventScroll:true}),260)}
 document.addEventListener('click',e=>{
@@ -546,9 +553,10 @@ $('#f').onsubmit=e=>{e.preventDefault();
   if(!name){$('#err').textContent='Please add your name.';$('#name').focus();return}
   if(phone.length!==10||!/^[6-9]/.test(phone)){$('#err').textContent='Enter a valid 10 digit mobile number.';ph.focus();return}
   const places=[...S.places].join(', ')||'Not sure yet';
-  const d={type:TYPE[S.t],pickup:$('#pickup').value,date:dt.value,days:S.days,pax:S.pax,car:S.car,places,name,phone};
+  const custom=$('#custom').value.trim();
+  const d={type:TYPE[S.t],pickup:$('#pickup').value,date:dt.value,days:S.days,pax:S.pax,car:S.car,places,custom,name,phone};
   send('leads',d);fire('form_submit',{type:d.type,days:d.days,pax:d.pax,car:d.car});
-  const msg=`Hi KutchCab, please send a quote 🙏\n\n🎫 ${d.type}\n📍 Pickup: ${d.pickup}\n📅 ${new Date(d.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} · ${d.days} day${d.days>1?'s':''}\n👥 ${d.pax} travellers · ${d.car}\n🗺️ ${places}\n\nName: ${name}`;
+  const msg=`Hi KutchCab, please send a quote 🙏\n\n🎫 ${d.type}\n📍 Pickup: ${d.pickup}\n📅 ${new Date(d.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} · ${d.days} day${d.days>1?'s':''}\n👥 ${d.pax} travellers · ${d.car}\n🗺️ ${places}${custom?'\n✎ '+custom:''}\n\nName: ${name}`;
   const link=wa(msg);$('#okwa').href=link;$('#f').style.display='none';$('#ok').style.display='block';window.open(link,'_blank');
 };
 $('#again').onclick=()=>{$('#ok').style.display='none';$('#f').style.display='block';S.step=1;render()};
