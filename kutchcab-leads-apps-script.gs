@@ -34,10 +34,23 @@ function doPost(e) {
       return /^[=+\-@]/.test(v) ? "'" + v : v; // stop formula injection
     });
     sh.appendRow(row);
-    if (tab === 'Leads') alertLead(p, now, ss.getUrl());
+    if (tab === 'Leads') { clearPartial(ss, p.phone); alertLead(p, now, ss.getUrl()); }
     return ContentService.createTextOutput('ok');
   } finally {
     lock.releaseLock();
+  }
+}
+
+// A full lead replaces its partial row: delete Partial Leads rows with the same phone.
+function clearPartial(ss, phone) {
+  var sh = ss.getSheetByName(TABS.partial);
+  if (!sh || !phone || sh.getLastRow() < 2) return;
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  var c = head.indexOf('phone');
+  if (c < 0) return;
+  var vals = sh.getRange(2, c + 1, sh.getLastRow() - 1, 1).getValues();
+  for (var i = vals.length - 1; i >= 0; i--) {
+    if (String(vals[i][0]).replace(/\D/g, '') === String(phone).replace(/\D/g, '')) sh.deleteRow(i + 2);
   }
 }
 
