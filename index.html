@@ -513,7 +513,7 @@ if(CONFIG.reviewsUrl){const r=document.getElementById("revLink");r.href=CONFIG.r
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $('#yr').textContent=new Date().getFullYear();
 const qs=new URLSearchParams(location.search),track={};
-['gclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{let v=qs.get(k);try{v=v||sessionStorage.getItem(k);if(v)sessionStorage.setItem(k,v)}catch(e){}if(v)track[k]=v});
+['gclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{let v=qs.get(k);try{v=v||sessionStorage.getItem(k);if(v)sessionStorage.setItem(k,v)}catch(e){}track[k]=v||''});track.keyword=track.utm_term||'';track.source=track.gclid?'Google Ads':(track.utm_source||(document.referrer?new URL(document.referrer).hostname:'direct'));
 const wa=m=>"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(m);
 const fire=(e,x)=>{window.dataLayer=window.dataLayer||[];dataLayer.push(Object.assign({event:e},x||{}));const AW={form_submit:'Gu0WCKrnx8kdEN3Pq7JF',whatsapp_click:'APazCK3nx8kdEN3Pq7JF',call_click:'jNU_CLDnx8kdEN3Pq7JF'};if(window.gtag){gtag('event',e==='form_submit'?'generate_lead':e,x||{});if(AW[e])gtag('event','conversion',{send_to:'AW-18627618781/'+AW[e],value:1.0,currency:'INR'})}};
 const GEO=(()=>{try{const c=sessionStorage.getItem('kc_geo');if(c)return Promise.resolve(JSON.parse(c))}catch(e){}return Promise.race([fetch('https://ipapi.co/json/').then(r=>r.json()).then(j=>{const g={city:j.city||'',state:j.region||'',country:j.country_name||''};try{sessionStorage.setItem('kc_geo',JSON.stringify(g))}catch(e){}return g}),new Promise(r=>setTimeout(()=>r({}),2500))]).catch(()=>({}))})();
@@ -587,7 +587,7 @@ $('#f').onsubmit=e=>{e.preventDefault();
   const custom=$('#custom').value.trim();
   const d={type:TYPE[S.t],pickup:$('#pickup').value,date:dt.value,days:S.days,pax:S.pax,car:S.car,places,custom,name,phone};
   send('leads',d);fire('form_submit',{type:d.type,days:d.days,pax:d.pax,car:d.car});
-  const msg=`Hi KutchCab, please send a quote 🙏\n\n🎫 ${d.type}\n📍 Pickup: ${d.pickup}\n📅 ${new Date(d.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} · ${d.days} day${d.days>1?'s':''}\n👥 ${d.pax} travellers · ${d.car}\n🗺️ ${places}${custom?'\n✎ '+custom:''}\n\nName: ${name}`;
+  const msg=`Hi KutchCab, please send a quote for my trip:\n\n• Trip: ${d.type}\n• Pickup: ${d.pickup}\n• Start: ${new Date(d.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}, ${d.days} day${d.days>1?'s':''}\n• Travellers: ${d.pax} (${d.car})\n• Places: ${places}${custom?'\n• Note: '+custom:''}\n• Name: ${name}`;
   const link=wa(msg);$('#okwa').href=link;$('#f').style.display='none';$('#ok').style.display='block';window.open(link,'_blank');
 };
 $('#again').onclick=()=>{$('#ok').style.display='none';$('#f').style.display='block';S.step=1;render()};
