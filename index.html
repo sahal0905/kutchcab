@@ -92,7 +92,9 @@ html,body{overflow-x:clip}
 .full{grid-column:1/-1}
 .stp{display:flex;align-items:center;justify-content:space-between}
 .stp b{font-size:16px}
-.stp button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.stp button{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;position:relative;padding:0;font-size:0}
+.stp button:before,.stp button.pls:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;background:var(--ink);border-radius:2px}
+.stp button.pls:after{transform:rotate(90deg)}
 .lb{font-size:10.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:10px 2px 6px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chips button{border:1.5px solid var(--line);background:#fff;padding:6px 10px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
@@ -156,12 +158,12 @@ section{padding:76px 0}
 @media(max-width:900px){.duo{grid-template-columns:1fr}}
 .rcpt{background:#fff;padding:24px 24px 34px;position:relative;font-size:14.5px;border-radius:16px 16px 0 0;filter:drop-shadow(0 8px 16px rgba(0,0,0,.06))}
 .rcpt:after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,#fff 0) 0 0/16px 12px,linear-gradient(45deg,transparent 8px,#fff 0) 0 0/16px 12px;background-repeat:repeat-x}
-.rcpt h3{font-family:Unbounded;font-size:16px;display:flex;justify-content:space-between}
-.rcpt h3 small{font-family:"Plus Jakarta Sans";font-size:11px;color:var(--mut);font-weight:700;background:#f1efe9;padding:3px 8px;border-radius:6px}
+.rcpt h3{font-family:Unbounded;font-size:16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.rcpt h3 small{white-space:nowrap;font-family:"Plus Jakarta Sans";font-size:11px;color:var(--mut);font-weight:700;background:#f1efe9;padding:3px 8px;border-radius:6px}
 .rcpt .sec{margin-top:16px;font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
 .rcpt .ln{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
 .rcpt .ln em{font-style:normal;color:var(--mut);font-size:13px}
-.rcpt .tot{display:flex;justify-content:space-between;margin-top:14px;font-weight:800;font-size:16px}
+.rcpt .tot{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;margin-top:14px;font-weight:800;font-size:16px}
 
 .idc{background:var(--ink);color:#fff;border-radius:22px;padding:24px;position:relative;overflow:hidden}
 .idc:before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:24px solid rgba(255,199,39,.12)}
@@ -210,7 +212,9 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
 .ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
 .ft .logo{color:var(--ink)}
 .ft h4{color:var(--ink);font-size:13px;margin-bottom:8px}
-.ft a{display:block;margin-bottom:5px}
+.ft a{display:block;margin-bottom:0;padding:5px 0}
+.ft a[style*="inline"]{display:inline-block!important;padding:6px 0}
+.reg a{display:inline-block;padding:6px 0}
 .reg{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px}
 @media(max-width:800px){.ft{grid-template-columns:1fr}}
 
@@ -332,7 +336,7 @@ a.ow-go{font-weight:800;font-size:13.5px;color:#fff;background:var(--wa);padding
 .ow-more a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .pl.kalo{background:radial-gradient(120% 80% at 70% 0%,#3a3f4b 0%,#111318 60%)}
 .pl.kalo:after{background:none}
-.pl .big{font-family:Unbounded;font-size:54px;font-weight:800;color:var(--y);line-height:1;margin-top:10px}
+.pl .big{white-space:nowrap;font-family:Unbounded;font-size:54px;font-weight:800;color:var(--y);line-height:1;margin-top:10px}
 .mlb{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;align-self:center;margin-right:4px}
 @media(min-width:1000px){.pl{height:330px}}
 .rev{display:inline-flex;margin-top:16px;background:#fff;color:var(--ink);font-weight:800;font-size:14px;padding:10px 14px;border-radius:12px}
@@ -399,8 +403,8 @@ a.ow-go{font-weight:800;font-size:13.5px;color:#fff;background:var(--wa);padding
           <div class="row">
             <label class="f full"><small>Pickup</small><select id="pickup"><option>Bhuj city</option><option>Bhuj airport</option><option>Bhuj railway stn</option><option>Gandhidham</option><option>Ahmedabad</option></select></label>
             <label class="f full"><small>Start date</small><input type="date" id="date"></label>
-            <div class="f" id="daysF"><small>Days</small><div class="stp"><button type="button" data-s="days" data-d="-1" aria-label="Fewer days">−</button><b id="daysV">3</b><button type="button" data-s="days" data-d="1" aria-label="More days">+</button></div></div>
-            <div class="f" id="paxF"><small>Travellers</small><div class="stp"><button type="button" data-s="pax" data-d="-1" aria-label="Fewer travellers">−</button><b id="paxV">4</b><button type="button" data-s="pax" data-d="1" aria-label="More travellers">+</button></div></div>
+            <div class="f" id="daysF"><small>Days</small><div class="stp"><button type="button" data-s="days" data-d="-1" aria-label="Fewer days"></button><b id="daysV">3</b><button type="button" data-s="days" data-d="1" aria-label="More days" class="pls"></button></div></div>
+            <div class="f" id="paxF"><small>Travellers</small><div class="stp"><button type="button" data-s="pax" data-d="-1" aria-label="Fewer travellers"></button><b id="paxV">4</b><button type="button" data-s="pax" data-d="1" aria-label="More travellers" class="pls"></button></div></div>
           </div>
           <p class="carline" id="carLine"></p>
           <button class="go" type="button" data-next="2">Next: places &amp; car <span aria-hidden="true">→</span></button>
@@ -680,7 +684,7 @@ const g=document.getElementById('owg');if(!g)return;
 const nm=x=>x==="Airport / Station"?"Bhuj airport / railway station":x;
 const msg=(f,t)=>"Hi KutchCab, I need a one-way cab from "+nm(f)+" to "+nm(t)+". Please send the price.";
 g.innerHTML=R.map((r,i)=>'<div class="ow" data-i="'+i+'"><div class="ow-r"><div><small>From</small><b class="of">'+r[0]+'</b></div><span class="ow-l"><button type="button" class="ow-sw" aria-label="Flip direction">'+ic+'</button></span><div class="ow-to"><small>To</small><b class="ot">'+r[1]+'</b></div></div><div class="ow-f"><span>'+r[2]+'</span><a class="ow-go" href="#" target="_blank" rel="noopener">Get price →</a></div></div>').join('')
- +'<div class="ow ow-x"><b>Other city?</b><p>Any one-way route from or to Bhuj.</p><div class="ow-f" style="border:0;padding:0;width:100%"><span>Tell us From and To</span><a class="ow-go" href="#" target="_blank" rel="noopener" data-msg="Hi KutchCab, I need a one-way cab. From: ___ To: ___ Date: ___">Ask on WhatsApp →</a></div></div>';
+ +'<div class="ow ow-x"><b>Other city?</b><p>Any one-way route from or to Bhuj.</p><div class="ow-f" style="border:0;padding:0;width:100%"><a class="ow-go" href="#" target="_blank" rel="noopener" data-msg="Hi KutchCab, I need a one-way cab. From: ___ To: ___ Date: ___">Ask on WhatsApp →</a></div></div>';
 const set=c=>{const a=c.querySelector('.ow-go');if(a.dataset.msg){a.href=wa(a.dataset.msg);return}a.href=wa(msg(c.querySelector('.of').textContent,c.querySelector('.ot').textContent))};
 g.querySelectorAll('.ow').forEach(c=>{set(c);
  const sw=c.querySelector('.ow-sw');if(sw)sw.onclick=()=>{c.classList.add('fl');sw.classList.toggle('spin');setTimeout(()=>{const f=c.querySelector('.of'),t=c.querySelector('.ot'),x=f.textContent;f.textContent=t.textContent;t.textContent=x;set(c);c.classList.remove('fl')},150)};
