@@ -269,9 +269,9 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
   .route{font-size:15px;gap:8px}
   #tkTo{white-space:normal}
   .route{min-width:0;flex:1}.route>div{min-width:0}
-  #tkTo{display:flex;align-items:center;min-width:0}
+  #tkTo{display:block;min-width:0}
   #tkTo .tt{white-space:normal;line-height:1.1;min-width:0}
-  #tkTo .more{flex:none}
+  #tkTo .more{display:inline-block;white-space:nowrap}
   .route .ar,.route>div:first-child{flex:none}
   .tk-top{gap:8px}.tk-top .badge{flex:none}
   .tabs button{white-space:normal;line-height:1.2;min-width:0}
@@ -318,6 +318,15 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
 .ow-f i em{font-style:normal;display:inline-block;transition:transform .15s}
 .ow:hover .ow-f i em{transform:translateX(3px)}
 @media(max-width:560px){.ow{padding:14px 14px 12px;gap:10px;border-radius:16px}.ow-r small{display:none}.ow-r{align-items:center}.ow-l{margin-bottom:0}.ow-l i{width:28px;height:28px}.ow-l svg{width:15px;height:15px}.ow-r b{font-size:15px}.ow-f{padding-top:10px}.ow-f span{font-size:12px;padding:4px 9px}}
+.ow{cursor:default}.ow:hover{transform:none;box-shadow:none;border-color:rgba(17,19,24,.08)}
+.ow-sw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--y);border:0;display:grid;place-items:center;box-shadow:0 0 0 4px #fff;cursor:pointer;transition:transform .3s;padding:0}
+.ow-sw:active{transform:translate(-50%,-50%) scale(.9)}
+.ow-sw.spin svg{transform:rotate(180deg)}.ow-sw svg{width:18px;height:18px;transition:transform .3s}
+.ow-r b{transition:opacity .15s}.ow.fl .ow-r b{opacity:0}
+a.ow-go{font-weight:800;font-size:13.5px;color:#fff;background:var(--wa);padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.ow-x{justify-content:center;align-items:flex-start;background:#fffbea;border-style:dashed;border-color:#e9d57c}
+.ow-x b{font-family:Unbounded;font-size:16px}.ow-x p{font-size:13px;color:var(--mut);margin:-8px 0 0}
+@media(max-width:560px){.ow-sw{width:32px;height:32px}.ow-sw svg{width:15px;height:15px}a.ow-go{padding:6px 12px;font-size:13px}}
 .ow-more{margin-top:16px;font-size:14px;color:var(--mut)}
 .ow-more a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .pl.kalo{background:radial-gradient(120% 80% at 70% 0%,#3a3f4b 0%,#111318 60%)}
@@ -483,34 +492,8 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
   <div class="w">
     <span class="tag" style="color:var(--red)">One-way cabs</span>
     <h2 class="h2 d">Just need a drop?</h2>
-    <p class="lead">One-way cabs to and from Bhuj. Tap a route to get the price on WhatsApp.</p>
-    <div class="owg">
-      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Bhuj to Ahmedabad. Please send the price.">
-        <div class="ow-r"><div><small>From</small><b>Bhuj</b></div><span class="ow-l" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></i></span><div class="ow-to"><small>To</small><b>Ahmedabad</b></div></div>
-        <div class="ow-f"><span>330 km · 6 hr</span><i>Get price <em>→</em></i></div>
-      </a>
-      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Ahmedabad to Bhuj. Please send the price.">
-        <div class="ow-r"><div><small>From</small><b>Ahmedabad</b></div><span class="ow-l" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></i></span><div class="ow-to"><small>To</small><b>Bhuj</b></div></div>
-        <div class="ow-f"><span>330 km · 6 hr</span><i>Get price <em>→</em></i></div>
-      </a>
-      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Bhuj to Rajkot. Please send the price.">
-        <div class="ow-r"><div><small>From</small><b>Bhuj</b></div><span class="ow-l" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></i></span><div class="ow-to"><small>To</small><b>Rajkot</b></div></div>
-        <div class="ow-f"><span>240 km · 5 hr</span><i>Get price <em>→</em></i></div>
-      </a>
-      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Bhuj to Gandhidham. Please send the price.">
-        <div class="ow-r"><div><small>From</small><b>Bhuj</b></div><span class="ow-l" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></i></span><div class="ow-to"><small>To</small><b>Gandhidham</b></div></div>
-        <div class="ow-f"><span>55 km · 1 hr</span><i>Get price <em>→</em></i></div>
-      </a>
-      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Bhuj to Mandvi. Please send the price.">
-        <div class="ow-r"><div><small>From</small><b>Bhuj</b></div><span class="ow-l" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></i></span><div class="ow-to"><small>To</small><b>Mandvi</b></div></div>
-        <div class="ow-f"><span>60 km · 1.5 hr</span><i>Get price <em>→</em></i></div>
-      </a>
-      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Bhuj to the airport or railway station. Please send the price.">
-        <div class="ow-r"><div><small>From</small><b>Bhuj</b></div><span class="ow-l" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></i></span><div class="ow-to"><small>To</small><b>Airport / Station</b></div></div>
-        <div class="ow-f"><span>Local · 20 min</span><i>Get price <em>→</em></i></div>
-      </a>
-    </div>
-    <p class="ow-more">Other city? <a class="js-wa" href="#" data-btn="oneway-other" data-msg="Hi KutchCab, I need a one-way cab. From: ___ To: ___ Date: ___">Ask for any route on WhatsApp →</a></p>
+    <p class="lead">One-way cabs to and from Bhuj. Tap ⇄ to flip the direction, then get the price on WhatsApp.</p>
+    <div class="owg" id="owg"></div>
   </div>
 </section>
 
@@ -687,6 +670,22 @@ $('#f').onsubmit=e=>{e.preventDefault();
   const link=wa(msg);$('#okwa').href=link;$('#f').style.display='none';$('#ok').style.display='block';window.open(link,'_blank');
 };
 $('#again').onclick=()=>{$('#ok').style.display='none';$('#f').style.display='block';S.step=1;render()};
+</script>
+<script>
+(function(){
+const R=[["Bhuj","Ahmedabad","330 km · 6 hr"],["Bhuj","Rajkot","240 km · 5 hr"],["Bhuj","Gandhidham","55 km · 1 hr"],["Bhuj","Mandvi","60 km · 1.5 hr"],["Bhuj","Airport / Station","Local · 20 min"]];
+const ic='<svg viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>';
+const g=document.getElementById('owg');if(!g)return;
+const nm=x=>x==="Airport / Station"?"Bhuj airport / railway station":x;
+const msg=(f,t)=>"Hi KutchCab, I need a one-way cab from "+nm(f)+" to "+nm(t)+". Please send the price.";
+g.innerHTML=R.map((r,i)=>'<div class="ow" data-i="'+i+'"><div class="ow-r"><div><small>From</small><b class="of">'+r[0]+'</b></div><span class="ow-l"><button type="button" class="ow-sw" aria-label="Flip direction">'+ic+'</button></span><div class="ow-to"><small>To</small><b class="ot">'+r[1]+'</b></div></div><div class="ow-f"><span>'+r[2]+'</span><a class="ow-go" href="#" target="_blank" rel="noopener">Get price →</a></div></div>').join('')
+ +'<div class="ow ow-x"><b>Other city?</b><p>Any one-way route from or to Bhuj.</p><div class="ow-f" style="border:0;padding:0;width:100%"><span>Tell us From and To</span><a class="ow-go" href="#" target="_blank" rel="noopener" data-msg="Hi KutchCab, I need a one-way cab. From: ___ To: ___ Date: ___">Ask on WhatsApp →</a></div></div>';
+const set=c=>{const a=c.querySelector('.ow-go');if(a.dataset.msg){a.href=wa(a.dataset.msg);return}a.href=wa(msg(c.querySelector('.of').textContent,c.querySelector('.ot').textContent))};
+g.querySelectorAll('.ow').forEach(c=>{set(c);
+ const sw=c.querySelector('.ow-sw');if(sw)sw.onclick=()=>{c.classList.add('fl');sw.classList.toggle('spin');setTimeout(()=>{const f=c.querySelector('.of'),t=c.querySelector('.ot'),x=f.textContent;f.textContent=t.textContent;t.textContent=x;set(c);c.classList.remove('fl')},150)};
+ c.querySelector('.ow-go').addEventListener('click',()=>{const b=c.classList.contains('ow-x')?'oneway-other':'oneway';fire('whatsapp_click',{button:b});send('clicks',{type:'whatsapp',button:b})});
+});
+})();
 </script>
 </body>
 </html>
