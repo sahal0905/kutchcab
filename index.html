@@ -267,9 +267,12 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
   .ticket{margin:0 -6px;border-radius:20px}
   .tk-top{border-radius:20px 20px 0 0;padding:14px 16px 12px}
   .route{font-size:15px;gap:8px}
-  #tkTo{white-space:nowrap}
+  #tkTo{white-space:normal}
   .route{min-width:0;flex:1}.route>div{min-width:0}
-  #tkTo{overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100%;vertical-align:bottom}
+  #tkTo{display:flex;align-items:center;min-width:0}
+  #tkTo .tt{white-space:normal;line-height:1.1;min-width:0}
+  #tkTo .more{flex:none}
+  .route .ar,.route>div:first-child{flex:none}
   .tk-top{gap:8px}.tk-top .badge{flex:none}
   .tabs button{white-space:normal;line-height:1.2;min-width:0}
   .tabs button{font-size:12px;padding:9px 0}
@@ -372,7 +375,7 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
     <div class="ticket" id="book">
       <form id="f" novalidate>
         <div class="tk-top">
-          <div class="route"><div><small>From</small><span id="tkFrom">BHUJ</span></div><span class="ar">⟶</span><div><small>To</small><span id="tkTo">WHITE RANN</span></div></div>
+          <div class="route"><div><small>From</small><span id="tkFrom">BHUJ</span></div><span class="ar">⟶</span><div><small>To</small><span id="tkTo"><span class="tt">WHITE RANN</span></span></div></div>
           <span class="badge" id="tkDays">3 DAYS</span>
         </div>
         <ol class="prog" aria-label="Steps"><li class="on" data-g="1">Trip</li><li data-g="2">Route &amp; car</li><li data-g="3">Contact</li></ol>
@@ -639,7 +642,7 @@ function render(){
   $('#daysF').style.display=S.t==='day'?'none':'';$('#paxF').classList.toggle('full',S.t==='day');
   $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.t));
   const pk=$('#pickup').value;$('#tkFrom').textContent=pk==='Ahmedabad'?'AMD':pk==='Gandhidham'?'GIM':'BHUJ';
-  const ps=[...S.places];const main=PRI.find(p=>S.places.has(p));$('#tkTo').innerHTML=main?short[main]+(ps.length>1?'<em class="more">+'+(ps.length-1)+'</em>':''):'KUTCH';
+  const ps=[...S.places];const main=PRI.find(p=>S.places.has(p));$('#tkTo').innerHTML=main?'<span class="tt">'+short[main]+'</span>'+(ps.length>1?'<em class="more">+'+(ps.length-1)+'</em>':''):'<span class="tt">KUTCH</span>';
   $('#tkDays').textContent=S.days+(S.days>1?' DAYS':' DAY');
   $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===S.step));
   $$('.prog li').forEach(l=>{const g=+l.dataset.g;l.classList.toggle('on',g===S.step);l.classList.toggle('done',g<S.step)});
