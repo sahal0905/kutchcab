@@ -59,7 +59,7 @@ img{display:block;max-width:100%}
 .hero{position:relative;color:#fff;background:#2b3a44;overflow:hidden}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.55),rgba(10,12,16,.25) 40%,rgba(10,12,16,.85));z-index:1}
-.hero .w{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;padding-top:110px;padding-bottom:48px}
+.hero .w{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;padding-top:110px;padding-bottom:48px}
 .hero h1{font-size:clamp(32px,5.4vw,60px);line-height:1.02;font-weight:800}
 .hero h1 span{color:var(--y)}
 .hero p.s{margin:16px 0 22px;font-size:17px;color:#e8e8e8;max-width:480px}
@@ -67,8 +67,11 @@ img{display:block;max-width:100%}
 .checks li{list-style:none;display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
 .checks li:before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:900;flex:none}
 .photo-credit{position:absolute;right:12px;bottom:8px;z-index:2;font-size:10px;color:rgba(255,255,255,.55)}
-@media(max-width:940px){.hero .w{grid-template-columns:1fr;padding-top:96px;gap:28px}}
+@media(max-width:940px){.hero .w{grid-template-columns:minmax(0,1fr);padding-top:96px;gap:28px}}
 
+.hero .w>*{min-width:0}
+html,body{overflow-x:clip}
+.hero h1{overflow-wrap:break-word}
 /* ticket */
 .ticket{background:var(--card);color:var(--ink);border-radius:22px;position:relative;box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
 .tk-top{padding:16px 18px 14px;background:var(--ink);color:#fff;border-radius:22px 22px 0 0;display:flex;justify-content:space-between;align-items:center}
@@ -265,6 +268,10 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
   .tk-top{border-radius:20px 20px 0 0;padding:14px 16px 12px}
   .route{font-size:15px;gap:8px}
   #tkTo{white-space:nowrap}
+  .route{min-width:0;flex:1}.route>div{min-width:0}
+  #tkTo{overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100%;vertical-align:bottom}
+  .tk-top{gap:8px}.tk-top .badge{flex:none}
+  .tabs button{white-space:normal;line-height:1.2;min-width:0}
   .tabs button{font-size:12px;padding:9px 0}
   .photo-credit{display:none}
   section{padding:48px 0}
