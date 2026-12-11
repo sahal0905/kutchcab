@@ -284,6 +284,15 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
 }
 
 .pl .fact{font-size:13px;color:rgba(255,255,255,.85);margin:-4px 0 10px;line-height:1.35}
+.pl.carc{background:#2a2e36}
+.pl.carc .cbtn{display:inline-block;background:var(--y);color:var(--ink);font-weight:800;font-size:13px;padding:8px 12px;border-radius:10px;text-decoration:none}
+@media(min-width:941px){#cars .places{grid-template-columns:repeat(5,1fr)}#cars .pl{height:320px}#cars .pl h3{font-size:17px}}
+.owg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:22px}
+.ow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;background:#fff;border:1px solid rgba(17,19,24,.08);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.ow:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(17,19,24,.08)}
+.ow span{font-size:15px}
+.ow em{grid-column:1;font-style:normal;font-size:12.5px;color:#6b7080}
+.ow i{grid-column:2;grid-row:1/3;font-style:normal;font-weight:800;font-size:12.5px;background:var(--wa);color:#fff;padding:8px 11px;border-radius:10px}
 .pl.kalo{background:radial-gradient(120% 80% at 70% 0%,#3a3f4b 0%,#111318 60%)}
 .pl.kalo:after{background:none}
 .pl .big{font-family:Unbounded;font-size:54px;font-weight:800;color:var(--y);line-height:1;margin-top:10px}
@@ -426,6 +435,39 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
   </div>
 </section>
 
+<!-- OUR CARS -->
+<section id="cars" style="padding-top:0">
+  <div class="w">
+    <span class="tag" style="color:var(--red)">Our cars</span>
+    <h2 class="h2 d">Real cars. Real photos.</h2>
+    <p class="lead">Clean AC cars from our own fleet in Bhuj, with yellow taxi plates.</p>
+    <div class="places">
+      <article class="pl carc"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7G0nnHd2lASKrfgu0grL2qTTIfPebO99c6BMa--mZHIuVrnJfM3C249cnVeDw0RJLUPzSOws-hWgZtwSuRK0-wCpc0_PwqYiM4CbAauqQaZzzbVvGicIYbMA_UV12OR4TdNRgMPjSqN8g=w800" alt="Hyundai Aura, S&amp;S Tours &amp; Travels Bhuj" onerror="this.closest('.carc').remove()"><div class="in"><span class="km">4 seats</span><h3>Hyundai Aura</h3><p class="fact">Couples and small families</p><a class="cbtn" href="#book">Get price →</a></div></article>
+      <article class="pl carc"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4DUgH-GmsOrwU1nBEYCyjniKdfQJVygzKvDjn2pCRKhbeYyMezxYlGbmi093BN1oV6oCDC8s1FLPJQBo3wGjuwX4F1dSdjH2kuRw-5JUDoaK4es_s31LCmxDnXgFQ31UvKkMya_2ACwXg=w800" alt="Maruti Ertiga, S&amp;S Tours &amp; Travels Bhuj" onerror="this.closest('.carc').remove()"><div class="in"><span class="km">6 seats</span><h3>Maruti Ertiga</h3><p class="fact">Families with luggage</p><a class="cbtn" href="#book">Get price →</a></div></article>
+      <article class="pl carc"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TSaVX45W8HlrR9D6iUKHq5lZErJ4YoqYaY9T06MUnLTSs0eTq-edG8GPfSUvper0akRKoq_SQJmjmHbOef7rdgUGlXhBsXHSCyb_Kr1jy1vE6fLqq5x7s_-15Nl6stXuoQPtj-ynDAaMaY=w800" alt="Innova Crysta, S&amp;S Tours &amp; Travels Bhuj" onerror="this.closest('.carc').remove()"><div class="in"><span class="km">7 seats</span><h3>Innova Crysta</h3><p class="fact">Long Dholavira drives</p><a class="cbtn" href="#book">Get price →</a></div></article>
+      <article class="pl carc"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QDnJH2V3_72e78sb7jIcuvmy3j-BkcX89VTq5bHAT91ZEqLSCYlpAZDe2zLQmg7MbiwQpc5E153-ZThSG6FHZdLPDxZJ5lN3kH04c-GMo8J6iS6HNh1ZllqX1O8mrkMetWlAAOs1nl4LM=w800" alt="Toyota Innova, S&amp;S Tours &amp; Travels Bhuj" onerror="this.closest('.carc').remove()"><div class="in"><span class="km">7 seats</span><h3>Toyota Innova</h3><p class="fact">Group trips, extra luggage</p><a class="cbtn" href="#book">Get price →</a></div></article>
+      <article class="pl carc"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SK6kzNhIxivhsgH5xbvQASmYdKlYCS-FUaPL9EEKkcllMWYFAE_w0Ieom7jfWacyszc6Lk8qY0WuxmX_arqjLe9gbHqHEDPGfAK8tFtArIHj2EOR6lxEf1rBiXL6I4m3O_oelUKEt_um_Z=w800" alt="Tempo Traveller, S&amp;S Tours &amp; Travels Bhuj" onerror="this.closest('.carc').remove()"><div class="in"><span class="km">12 to 17 seats</span><h3>Tempo Traveller</h3><p class="fact">Pushback seats for big groups</p><a class="cbtn" href="#book">Get price →</a></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ONE WAY -->
+<section id="oneway" style="padding-top:0">
+  <div class="w">
+    <span class="tag" style="color:var(--red)">One-way cabs</span>
+    <h2 class="h2 d">Just need a drop?</h2>
+    <p class="lead">One-way cabs to and from Bhuj. Tap a route to get the price on WhatsApp.</p>
+    <div class="owg">
+      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Bhuj to Ahmedabad. Please send the price."><span><b>Bhuj</b> → <b>Ahmedabad</b></span><em>330 km · 6 hr</em><i>Get price</i></a>
+      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Bhuj to Gandhidham. Please send the price."><span><b>Bhuj</b> → <b>Gandhidham</b></span><em>55 km · 1 hr</em><i>Get price</i></a>
+      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Bhuj to Mandvi. Please send the price."><span><b>Bhuj</b> → <b>Mandvi</b></span><em>60 km · 1.5 hr</em><i>Get price</i></a>
+      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Bhuj to Rajkot. Please send the price."><span><b>Bhuj</b> → <b>Rajkot</b></span><em>240 km · 5 hr</em><i>Get price</i></a>
+      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Ahmedabad to Bhuj. Please send the price."><span><b>Ahmedabad</b> → <b>Bhuj</b></span><em>330 km · 6 hr</em><i>Get price</i></a>
+      <a class="ow js-wa" href="#" data-btn="oneway" data-msg="Hi KutchCab, I need a one-way cab from Bhuj to Airport / Railway stn. Please send the price."><span><b>Bhuj</b> → <b>Airport / Railway stn</b></span><em>Local drop</em><i>Get price</i></a>
+    </div>
+  </div>
+</section>
+
 <!-- TRANSPARENCY -->
 <section style="padding-top:0">
   <div class="w">
@@ -452,9 +494,9 @@ footer{padding:44px 0 26px;font-size:13px;color:var(--mut)}
         <h3 style="margin-top:10px">The cars you'll ride in</h3>
         <div class="sub">Clean AC cars with drivers from Kutch</div>
         <div class="fleet">
-          <div><b>Dzire</b><span>4 seats</span><em>Couples, small families</em></div>
+          <div><b>Hyundai Aura</b><span>4 seats</span><em>Couples, small families</em></div>
           <div><b>Ertiga</b><span>6 seats</span><em>Families with luggage</em></div>
-          <div><b>Innova Crysta</b><span>7 seats</span><em>Long Dholavira drives</em></div>
+          <div><b>Innova / Crysta</b><span>7 seats</span><em>Long Dholavira drives</em></div>
           <div><b>Tempo Traveller</b><span>12 to 17</span><em>Groups and offsites</em></div>
         </div>
         <div class="badges"><span>❄ AC</span><span>🟨 Yellow-plate taxi</span><span>🧭 Local driver</span></div>
@@ -530,11 +572,11 @@ const send=(sheet,o)=>{if(!CONFIG.sheetUrl)return;GEO.then(g=>post(sheet,Object.
 const post=(sheet,o)=>{const fd=new FormData();fd.append('sheet',sheet);Object.entries(Object.assign({},o,track)).forEach(([k,v])=>fd.append(k,v));fetch(CONFIG.sheetUrl,{method:'POST',body:fd,mode:'no-cors'}).catch(()=>{})};
 $$('.js-call').forEach(a=>{a.href="tel:+"+CONFIG.phone;a.addEventListener('click',()=>{fire('call_click');send('clicks',{type:'call',button:a.dataset.btn||'page'})})});
 $$('.js-phone-text').forEach(a=>a.textContent=CONFIG.phoneText);
-$$('.js-wa').forEach(a=>{const m="Hi KutchCab, I want a price for a Kutch trip.";a.href=wa(m);a.target="_blank";a.rel="noopener";a.addEventListener('click',()=>{fire('whatsapp_click',{button:a.dataset.btn||'page'});send('clicks',{type:'whatsapp',button:a.dataset.btn||'page'})})});
+$$('.js-wa').forEach(a=>{const m=a.dataset.msg||"Hi KutchCab, I want a price for a Kutch trip.";a.href=wa(m);a.target="_blank";a.rel="noopener";a.addEventListener('click',()=>{fire('whatsapp_click',{button:a.dataset.btn||'page'});send('clicks',{type:'whatsapp',button:a.dataset.btn||'page'})})});
 
 const PLACES=["White Rann","Kalo Dungar","Road to Heaven","Dholavira","Mandvi","Mata no Madh","Bhuj local","Bhujodi","Narayan Sarovar"];
 const S={t:'tour',days:3,pax:4,car:null,auto:true,step:1,places:new Set(["White Rann","Kalo Dungar"])};
-const CARS=[{id:'Dzire',sub:'4 seats',max:3,cap:4},{id:'Ertiga',sub:'6 seats',max:6,cap:6},{id:'Innova Crysta',sub:'7 seats',max:7,cap:7},{id:'Tempo Traveller',sub:'12 to 17',max:99,cap:17}];
+const CARS=[{id:'Aura',sub:'4 seats',max:3,cap:4},{id:'Ertiga',sub:'6 seats',max:6,cap:6},{id:'Innova Crysta',sub:'7 seats',max:7,cap:7},{id:'Tempo Traveller',sub:'12 to 17',max:99,cap:17}];
 $('#chips').innerHTML=PLACES.map(p=>`<button type="button" data-p="${p}">${p}</button>`).join('')+'<button type="button" id="otherBtn" class="other">✎ Something else</button>';
 $('#otherBtn').onclick=()=>{$('#customF').classList.add('on');$('#custom').focus()};
 $('#custom').addEventListener('input',()=>render());
