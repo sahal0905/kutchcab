@@ -684,6 +684,7 @@ $('#f').onsubmit=e=>{e.preventDefault();
   const places=[...S.places].join(', ')||'Not sure yet';
   const custom=$('#custom').value.trim();
   const d={type:TYPE[S.t],pickup:$('#pickup').value,date:dt.value,days:S.days,pax:S.pax,car:S.car,places,custom,name,phone};
+  if(window.gtag)gtag('set','user_data',{phone_number:'+91'+phone});
   send('leads',d);fire('form_submit',{type:d.type,days:d.days,pax:d.pax,car:d.car});
   const msg=`Hi KutchCab, please send a quote for my trip:\n\n• Trip: ${d.type}\n• Pickup: ${d.pickup}\n• Start: ${new Date(d.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}, ${d.days} day${d.days>1?'s':''}\n• Travellers: ${d.pax} (${d.car})\n• Places: ${places}${custom?'\n• Note: '+custom:''}\n• Name: ${name}`;
   const link=wa(msg);$('#okwa').href=link;$('#f').style.display='none';$('#ok').style.display='block';window.open(link,'_blank');
