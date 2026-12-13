@@ -3,7 +3,7 @@
 var SHEET_ID = '1Ux7PMEHzYwH9Q84wp_pBlDkIBIPplBHJ4HjjMepcSaQ'; // KutchCab Leads
 var TABS = { leads: 'Leads', partial: 'Partial Leads', clicks: 'WhatsApp & Call Clicks' };
 var FIRST = ['Time (IST)', 'Status'];
-var ALERT_TO = 'sahalkhatri09@gmail.com,karanmehta3902@gmail.com'; // new lead emails
+var ALERT_TO = 'sahalkhatri09@gmail.com,hello@kutchcab.com'; // new lead emails
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
