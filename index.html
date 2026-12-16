@@ -410,7 +410,7 @@ a.ow-go{font-weight:800;font-size:13.5px;color:#fff;background:var(--wa);padding
 <a class="tab-ow" href="#oneway">One way ↓</a>
 </div>
 <div class="row">
-<label class="f full"><small>Pickup</small><select id="pickup"><option>Bhuj city</option><option>Bhuj airport</option><option>Bhuj railway stn</option><option>Gandhidham</option><option>Ahmedabad</option></select></label>
+<label class="f full"><small>Pickup</small><select id="pickup"><option>Bhuj city</option><option>Bhuj airport</option><option>Bhuj railway station</option><option>Gandhidham</option><option>Ahmedabad</option></select></label>
 <label class="f full" id="dropF" style="display:none"><small>Drop location</small><select id="drop"></select></label>
 <label class="f full"><small>Start date</small><input type="date" id="date"></label>
 <div class="f" id="daysF"><small>Days</small><div class="stp"><button type="button" data-s="days" data-d="-1" aria-label="Fewer days"></button><b id="daysV">3</b><button type="button" data-s="days" data-d="1" aria-label="More days" class="pls"></button></div></div>
@@ -720,7 +720,7 @@ if(P==='ahm'||P==='bhuj'){
 if(P==='ahm')dir('Ahmedabad','Bhuj');
 A.classList.add('ow-me');A.insertAdjacentHTML('afterbegin','<em class="ow-tag">Your route</em>');
 fire('oneway_route',{route:P});
-try{S.t='ow';S.days=1;S.places=new Set();S.owTo=P==='ahm'?'BHUJ':'AMD';const AM=['Ahmedabad airport','Ahmedabad railway stn','Ahmedabad city','Gandhinagar','Other'],BH=['Bhuj city','Bhuj airport','Bhuj railway stn','Other'],op=(e,l)=>e.innerHTML=l.map(x=>'<option>'+x+'</option>').join('');op($('#pickup'),P==='ahm'?AM:BH);op($('#drop'),P==='ahm'?BH:AM);$('#custom').value=P==='ahm'?'One way: Ahmedabad to Bhuj':'One way: Bhuj to Ahmedabad';render()}catch(e){}
+try{S.t='ow';S.days=1;S.places=new Set();S.owTo=P==='ahm'?'BHUJ':'AMD';const AM=['Ahmedabad airport','Ahmedabad railway station','Ahmedabad city','Gandhinagar','Other'],BH=['Bhuj city','Bhuj airport','Bhuj railway station','Other'],op=(e,l)=>e.innerHTML=l.map(x=>'<option>'+x+'</option>').join('');op($('#pickup'),P==='ahm'?AM:BH);op($('#drop'),P==='ahm'?BH:AM);$('#custom').value=P==='ahm'?'One way: Ahmedabad to Bhuj':'One way: Bhuj to Ahmedabad';render()}catch(e){}
 const go=()=>{const o=document.getElementById('book');if(o)o.scrollIntoView({block:'start',behavior:'instant'})};
 go();addEventListener('load',go);
 }else if(typeof GEO!=='undefined'){GEO.then(x=>{if(/ahmedabad|gandhinagar/i.test((x&&x.city)||''))dir('Ahmedabad','Bhuj')})}
