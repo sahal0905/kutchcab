@@ -411,7 +411,7 @@ a.ow-go{font-weight:800;font-size:13.5px;color:#fff;background:var(--wa);padding
 </div>
 <div class="row">
 <label class="f full"><small>Pickup</small><select id="pickup"><option>Bhuj city</option><option>Bhuj airport</option><option>Bhuj railway stn</option><option>Gandhidham</option><option>Ahmedabad</option></select></label>
-<label class="f full" id="dropF" style="display:none"><small>Drop location</small><input id="drop" maxlength="60" placeholder="Area, hotel or airport"></label>
+<label class="f full" id="dropF" style="display:none"><small>Drop location</small><select id="drop"></select></label>
 <label class="f full"><small>Start date</small><input type="date" id="date"></label>
 <div class="f" id="daysF"><small>Days</small><div class="stp"><button type="button" data-s="days" data-d="-1" aria-label="Fewer days"></button><b id="daysV">3</b><button type="button" data-s="days" data-d="1" aria-label="More days" class="pls"></button></div></div>
 <div class="f" id="paxF"><small>Travellers</small><div class="stp"><button type="button" data-s="pax" data-d="-1" aria-label="Fewer travellers"></button><input id="paxV" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="4" autocomplete="off" aria-label="Number of travellers, type or use buttons"><button type="button" data-s="pax" data-d="1" aria-label="More travellers" class="pls"></button></div></div>
@@ -645,7 +645,7 @@ $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.t))
 const pk=$('#pickup').value;$('#tkFrom').textContent=pk==='Ahmedabad'?'AMD':pk==='Gandhidham'?'GIM':'BHUJ';
 const ps=[...S.places];const main=PRI.find(p=>S.places.has(p));$('#tkTo').innerHTML='<span class="tt">'+(main?short[main]:'KUTCH')+'</span>';$('#tkToL').innerHTML='To'+(main&&ps.length>1?' <em class="mr">+'+(ps.length-1)+' more</em>':'');
 {const nb=document.querySelector('.pane [data-next="2"].go, button.go[data-next="2"]');if(nb){if(!nb.dataset.l)nb.dataset.l=nb.innerHTML;nb.innerHTML=S.t==='ow'?'Next: choose car <span aria-hidden="true">→</span>':nb.dataset.l}$('#f').classList.toggle('owm',S.t==='ow');$('#dropF').style.display=S.t==='ow'?'':'none'}
-if(S.t==='ow'&&S.owTo){$('#tkTo').innerHTML='<span class="tt">'+S.owTo+'</span>';$('#tkToL').innerHTML='To'}
+if(S.t==='ow'&&S.owTo){$('#tkFrom').textContent=S.owTo==='BHUJ'?'AMD':'BHUJ';$('#tkTo').innerHTML='<span class="tt">'+S.owTo+'</span>';$('#tkToL').innerHTML='To'}
 $('#tkDays').textContent=S.t==='ow'?'ONE WAY':S.days+(S.days>1?' DAYS':' DAY');
 $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===S.step));
 $$('.prog li').forEach(l=>{const g=+l.dataset.g;l.classList.toggle('on',g===S.step);l.classList.toggle('done',g<S.step)});
@@ -720,7 +720,7 @@ if(P==='ahm'||P==='bhuj'){
 if(P==='ahm')dir('Ahmedabad','Bhuj');
 A.classList.add('ow-me');A.insertAdjacentHTML('afterbegin','<em class="ow-tag">Your route</em>');
 fire('oneway_route',{route:P});
-try{S.t='ow';S.days=1;S.places=new Set();S.owTo=P==='ahm'?'BHUJ':'AMD';$('#pickup').value=P==='ahm'?'Ahmedabad':'Bhuj city';$('#drop').value=P==='ahm'?'Bhuj':'Ahmedabad';$('#custom').value=P==='ahm'?'One way: Ahmedabad to Bhuj':'One way: Bhuj to Ahmedabad';render()}catch(e){}
+try{S.t='ow';S.days=1;S.places=new Set();S.owTo=P==='ahm'?'BHUJ':'AMD';const AM=['Ahmedabad airport','Ahmedabad railway stn','Ahmedabad city','Gandhinagar','Other'],BH=['Bhuj city','Bhuj airport','Bhuj railway stn','Other'],op=(e,l)=>e.innerHTML=l.map(x=>'<option>'+x+'</option>').join('');op($('#pickup'),P==='ahm'?AM:BH);op($('#drop'),P==='ahm'?BH:AM);$('#custom').value=P==='ahm'?'One way: Ahmedabad to Bhuj':'One way: Bhuj to Ahmedabad';render()}catch(e){}
 const go=()=>{const o=document.getElementById('book');if(o)o.scrollIntoView({block:'start',behavior:'instant'})};
 go();addEventListener('load',go);
 }else if(typeof GEO!=='undefined'){GEO.then(x=>{if(/ahmedabad|gandhinagar/i.test((x&&x.city)||''))dir('Ahmedabad','Bhuj')})}
