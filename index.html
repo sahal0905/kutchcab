@@ -641,13 +641,14 @@ function render(){
   $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.t));
   const pk=$('#pickup').value;$('#tkFrom').textContent=pk==='Ahmedabad'?'AMD':pk==='Gandhidham'?'GIM':'BHUJ';
   const ps=[...S.places];const main=PRI.find(p=>S.places.has(p));$('#tkTo').innerHTML='<span class="tt">'+(main?short[main]:'KUTCH')+'</span>';$('#tkToL').innerHTML='To'+(main&&ps.length>1?' <em class="mr">+'+(ps.length-1)+' more</em>':'');
+  {const nb=document.querySelector('.pane [data-next="2"].go, button.go[data-next="2"]');if(nb){if(!nb.dataset.l)nb.dataset.l=nb.innerHTML;nb.innerHTML=S.t==='ow'?'Next: your details <span aria-hidden="true">→</span>':nb.dataset.l}}
   if(S.t==='ow'&&S.owTo){$('#tkTo').innerHTML='<span class="tt">'+S.owTo+'</span>';$('#tkToL').innerHTML='To'}
   $('#tkDays').textContent=S.t==='ow'?'ONE WAY':S.days+(S.days>1?' DAYS':' DAY');
   $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===S.step));
   $$('.prog li').forEach(l=>{const g=+l.dataset.g;l.classList.toggle('on',g===S.step);l.classList.toggle('done',g<S.step)});
   $('#sum').innerHTML=`<b>${TYPE[S.t]}</b> · ${fmt(dt.value)} · ${S.days} day${S.days>1?'s':''} · ${S.pax} people<br><b>${S.car}</b> · ${ps.join(', ')||'Places: not sure yet'}${$('#custom').value.trim()?'<br>✎ '+$('#custom').value.trim().replace(/</g,'&lt;'):''} <button type="button" data-next="1">Edit</button>`;
 }
-function go(n){S.step=n;render();fire('step_'+n);const tk=$('#book').getBoundingClientRect();if(tk.top<0||tk.top>innerHeight*.4)$('#book').scrollIntoView({behavior:'smooth',block:'start'});if(n===3)setTimeout(()=>$('#name').focus({preventScroll:true}),260)}
+function go(n){if(S.t==='ow'&&n===2)n=S.step===3?1:3;S.step=n;render();fire('step_'+n);const tk=$('#book').getBoundingClientRect();if(tk.top<0||tk.top>innerHeight*.4)$('#book').scrollIntoView({behavior:'smooth',block:'start'});if(n===3)setTimeout(()=>$('#name').focus({preventScroll:true}),260)}
 document.addEventListener('click',e=>{
   const n=e.target.closest('[data-next]');if(n){go(+n.dataset.next);return}
   const g=e.target.closest('.prog li.done');if(g){go(+g.dataset.g);return}
