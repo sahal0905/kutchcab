@@ -329,7 +329,7 @@ section{padding:48px 0}
 .ow-f i em{font-style:normal;display:inline-block;transition:transform .15s}
 .ow:hover .ow-f i em{transform:translateX(3px)}
 @media(max-width:560px){.ow{padding:14px 14px 12px;gap:10px;border-radius:16px}.ow-r small{display:none}.ow-r{align-items:center}.ow-l{margin-bottom:0}.ow-l i{width:28px;height:28px}.ow-l svg{width:15px;height:15px}.ow-r b{font-size:15px}.ow-f{padding-top:10px}.ow-f span{font-size:12px;padding:4px 9px}}
-.ow{cursor:default}
+.ow{cursor:default}.ar.fl{cursor:pointer;background:var(--y);color:#14161c;border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;font-size:17px}
 #f.owm .pane[data-step="2"]>.lb:first-child,#f.owm #chips{display:none}
 .ow.ow-me{position:relative;border-color:var(--y);box-shadow:0 0 0 2px var(--y)}.ow.ow-me:hover{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
 .ow-tag{position:absolute;top:-11px;left:14px;background:var(--y);color:#14161c;font:800 11px 'Plus Jakarta Sans';font-style:normal;padding:3px 9px;border-radius:999px;letter-spacing:.02em}.ow:hover{transform:none;box-shadow:none;border-color:rgba(17,19,24,.08)}
@@ -720,7 +720,7 @@ if(P==='ahm'||P==='bhuj'){
 if(P==='ahm')dir('Ahmedabad','Bhuj');
 A.classList.add('ow-me');A.insertAdjacentHTML('afterbegin','<em class="ow-tag">Your route</em>');
 fire('oneway_route',{route:P});
-try{S.t='ow';S.days=1;S.places=new Set();S.owTo=P==='ahm'?'BHUJ':'AMD';const AM=['Ahmedabad Airport','Ahmedabad Railway Station','Ahmedabad City','Gandhinagar','Other'],BH=['Bhuj City','Bhuj Airport','Bhuj Railway Station','Other'],op=(e,l)=>e.innerHTML=l.map(x=>'<option>'+x+'</option>').join('');op($('#pickup'),P==='ahm'?AM:BH);op($('#drop'),P==='ahm'?BH:AM);$('#custom').value=P==='ahm'?'One way: Ahmedabad to Bhuj':'One way: Bhuj to Ahmedabad';render()}catch(e){}
+try{S.t='ow';S.days=1;S.places=new Set();const AM=['Ahmedabad Airport','Ahmedabad Railway Station','Ahmedabad City','Gandhinagar','Other'],BH=['Bhuj City','Bhuj Airport','Bhuj Railway Station','Other'],op=(e,l)=>e.innerHTML=l.map(x=>'<option>'+x+'</option>').join(''),D=p=>{const a=p==='ahm';S.owTo=a?'BHUJ':'AMD';op($('#pickup'),a?AM:BH);op($('#drop'),a?BH:AM);$('#custom').value='One way: '+(a?'Ahmedabad to Bhuj':'Bhuj to Ahmedabad');render()};D(P);const ar=$('.route .ar');ar.textContent='⇄';ar.className+=' fl';ar.title='Flip';ar.onclick=()=>D(S.owTo==='BHUJ'?'bhuj':'ahm')}catch(e){}
 const go=()=>{const o=document.getElementById('book');if(o)o.scrollIntoView({block:'start',behavior:'instant'})};
 go();addEventListener('load',go);
 }else if(typeof GEO!=='undefined'){GEO.then(x=>{if(/ahmedabad|gandhinagar/i.test((x&&x.city)||''))dir('Ahmedabad','Bhuj')})}
