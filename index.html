@@ -411,6 +411,7 @@ a.ow-go{font-weight:800;font-size:13.5px;color:#fff;background:var(--wa);padding
 </div>
 <div class="row">
 <label class="f full"><small>Pickup</small><select id="pickup"><option>Bhuj city</option><option>Bhuj airport</option><option>Bhuj railway stn</option><option>Gandhidham</option><option>Ahmedabad</option></select></label>
+<label class="f full" id="dropF" style="display:none"><small>Drop location</small><input id="drop" maxlength="60" placeholder="Area, hotel or airport"></label>
 <label class="f full"><small>Start date</small><input type="date" id="date"></label>
 <div class="f" id="daysF"><small>Days</small><div class="stp"><button type="button" data-s="days" data-d="-1" aria-label="Fewer days"></button><b id="daysV">3</b><button type="button" data-s="days" data-d="1" aria-label="More days" class="pls"></button></div></div>
 <div class="f" id="paxF"><small>Travellers</small><div class="stp"><button type="button" data-s="pax" data-d="-1" aria-label="Fewer travellers"></button><input id="paxV" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="4" autocomplete="off" aria-label="Number of travellers, type or use buttons"><button type="button" data-s="pax" data-d="1" aria-label="More travellers" class="pls"></button></div></div>
@@ -643,7 +644,7 @@ $('#daysF').style.display=(S.t==='day'||S.t==='ow')?'none':'';$('#paxF').classLi
 $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.t));
 const pk=$('#pickup').value;$('#tkFrom').textContent=pk==='Ahmedabad'?'AMD':pk==='Gandhidham'?'GIM':'BHUJ';
 const ps=[...S.places];const main=PRI.find(p=>S.places.has(p));$('#tkTo').innerHTML='<span class="tt">'+(main?short[main]:'KUTCH')+'</span>';$('#tkToL').innerHTML='To'+(main&&ps.length>1?' <em class="mr">+'+(ps.length-1)+' more</em>':'');
-{const nb=document.querySelector('.pane [data-next="2"].go, button.go[data-next="2"]');if(nb){if(!nb.dataset.l)nb.dataset.l=nb.innerHTML;nb.innerHTML=S.t==='ow'?'Next: choose car <span aria-hidden="true">→</span>':nb.dataset.l}$('#f').classList.toggle('owm',S.t==='ow')}
+{const nb=document.querySelector('.pane [data-next="2"].go, button.go[data-next="2"]');if(nb){if(!nb.dataset.l)nb.dataset.l=nb.innerHTML;nb.innerHTML=S.t==='ow'?'Next: choose car <span aria-hidden="true">→</span>':nb.dataset.l}$('#f').classList.toggle('owm',S.t==='ow');$('#dropF').style.display=S.t==='ow'?'':'none'}
 if(S.t==='ow'&&S.owTo){$('#tkTo').innerHTML='<span class="tt">'+S.owTo+'</span>';$('#tkToL').innerHTML='To'}
 $('#tkDays').textContent=S.t==='ow'?'ONE WAY':S.days+(S.days>1?' DAYS':' DAY');
 $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===S.step));
@@ -680,7 +681,7 @@ $('#barGo').onclick=e=>{e.preventDefault();$('#book').scrollIntoView({behavior:'
 /* phone: format + partial lead */
 const ph=$('#phone');let partialSent=false;
 ph.addEventListener('input',()=>{let v=ph.value.replace(/\D/g,'');if(v.length>10&&v.startsWith('91'))v=v.slice(2);v=v.slice(0,10);ph.value=v.length>5?v.slice(0,5)+' '+v.slice(5):v;$('#err').textContent='';
-if(v.length===10&&!partialSent){partialSent=true;send('partial',{phone:v,name:$('#name').value.trim(),type:TYPE[S.t],date:dt.value,pax:S.pax,places:[...S.places].join(', ')})}});
+if(v.length===10&&!partialSent){partialSent=true;send('partial',{phone:v,name:$('#name').value.trim(),type:TYPE[S.t],drop:S.t==='ow'?$('#drop').value.trim():'',date:dt.value,pax:S.pax,places:[...S.places].join(', ')})}});
 $('#name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ph.focus()}});
 
 $('#f').onsubmit=e=>{e.preventDefault();
@@ -689,10 +690,10 @@ if(!name){$('#err').textContent='Please add your name.';$('#name').focus();retur
 if(phone.length!==10||!/^[6-9]/.test(phone)){$('#err').textContent='Enter a valid 10 digit mobile number.';ph.focus();return}
 const places=[...S.places].join(', ')||'Not sure yet';
 const custom=$('#custom').value.trim();
-const d={type:TYPE[S.t],pickup:$('#pickup').value,date:dt.value,days:S.days,pax:S.pax,car:S.car,places,custom,name,phone};
+const d={type:TYPE[S.t],pickup:$('#pickup').value,drop:S.t==='ow'?$('#drop').value.trim():'',date:dt.value,days:S.days,pax:S.pax,car:S.car,places,custom,name,phone};
 if(window.gtag)gtag('set','user_data',{phone_number:'+91'+phone});
 send('leads',d);fire('form_submit',{type:d.type,days:d.days,pax:d.pax,car:d.car});
-const msg=`Hi KutchCab, please send a quote for my trip:\n\n• Trip: ${d.type}\n• Pickup: ${d.pickup}\n• Start: ${new Date(d.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}, ${d.days} day${d.days>1?'s':''}\n• Travellers: ${d.pax} (${d.car})\n• Places: ${places}${custom?'\n• Note: '+custom:''}\n• Name: ${name}`;
+const msg=`Hi KutchCab, please send a quote for my trip:\n\n• Trip: ${d.type}\n• Pickup: ${d.pickup}${d.drop?'\n• Drop: '+d.drop:''}\n• Start: ${new Date(d.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}, ${d.days} day${d.days>1?'s':''}\n• Travellers: ${d.pax} (${d.car})\n• Places: ${places}${custom?'\n• Note: '+custom:''}\n• Name: ${name}`;
 const link=wa(msg);$('#okwa').href=link;$('#f').style.display='none';$('#ok').style.display='block';window.open(link,'_blank');
 };
 $('#again').onclick=()=>{$('#ok').style.display='none';$('#f').style.display='block';S.step=1;render()};
@@ -719,7 +720,7 @@ if(P==='ahm'||P==='bhuj'){
 if(P==='ahm')dir('Ahmedabad','Bhuj');
 A.classList.add('ow-me');A.insertAdjacentHTML('afterbegin','<em class="ow-tag">Your route</em>');
 fire('oneway_route',{route:P});
-try{S.t='ow';S.days=1;S.places=new Set();S.owTo=P==='ahm'?'BHUJ':'AMD';$('#pickup').value=P==='ahm'?'Ahmedabad':'Bhuj city';$('#custom').value=P==='ahm'?'One way: Ahmedabad to Bhuj':'One way: Bhuj to Ahmedabad';render()}catch(e){}
+try{S.t='ow';S.days=1;S.places=new Set();S.owTo=P==='ahm'?'BHUJ':'AMD';$('#pickup').value=P==='ahm'?'Ahmedabad':'Bhuj city';$('#drop').value=P==='ahm'?'Bhuj':'Ahmedabad';$('#custom').value=P==='ahm'?'One way: Ahmedabad to Bhuj':'One way: Bhuj to Ahmedabad';render()}catch(e){}
 const go=()=>{const o=document.getElementById('book');if(o)o.scrollIntoView({block:'start',behavior:'instant'})};
 go();addEventListener('load',go);
 }else if(typeof GEO!=='undefined'){GEO.then(x=>{if(/ahmedabad|gandhinagar/i.test((x&&x.city)||''))dir('Ahmedabad','Bhuj')})}
