@@ -410,7 +410,7 @@ a.ow-go{font-weight:800;font-size:13.5px;color:#fff;background:var(--wa);padding
 <a class="tab-ow" href="#oneway">One way ↓</a>
 </div>
 <div class="row">
-<label class="f full"><small>Pickup</small><select id="pickup"><option>Bhuj city</option><option>Bhuj airport</option><option>Bhuj railway station</option><option>Gandhidham</option><option>Ahmedabad</option></select></label>
+<label class="f full"><small>Pickup</small><select id="pickup"><option>Bhuj City</option><option>Bhuj Airport</option><option>Bhuj Railway Station</option><option>Gandhidham</option><option>Ahmedabad</option></select></label>
 <label class="f full" id="dropF" style="display:none"><small>Drop location</small><select id="drop"></select></label>
 <label class="f full"><small>Start date</small><input type="date" id="date"></label>
 <div class="f" id="daysF"><small>Days</small><div class="stp"><button type="button" data-s="days" data-d="-1" aria-label="Fewer days"></button><b id="daysV">3</b><button type="button" data-s="days" data-d="1" aria-label="More days" class="pls"></button></div></div>
@@ -477,8 +477,8 @@ a.ow-go{font-weight:800;font-size:13.5px;color:#fff;background:var(--wa);padding
 <div class="pl"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Black_Hill_(kado_dungar)_Kachchh.jpg?width=800" alt="Kalo Dungar hills at sunset, Kutch" onerror="this.remove()"><div class="in"><span class="km">97 km from Bhuj</span><div class="big">462 m</div><h3>Kalo Dungar</h3><p class="fact">Highest point in Kutch, with views over the Great Rann.</p><button type="button" data-p="Kalo Dungar">+ Add</button></div></div>
 <div class="pl"><img loading="lazy" src="https://images.unsplash.com/photo-1708147643408-c9e7801607ef?w=700&q=65&auto=format&fit=crop" alt="Road to Heaven at sunset" onerror="this.remove()"><div class="in"><span class="km">Khavda to Dholavira</span><h3>Road to Heaven</h3><p class="fact">A straight road with salt flats on both sides.</p><button type="button" data-p="Road to Heaven">+ Add</button></div></div>
 <div class="pl"><img loading="lazy" src="https://images.unsplash.com/photo-1669721539500-e283f6702f5c?w=700&q=65&auto=format&fit=crop" alt="Dholavira, Kutch" onerror="this.remove()"><div class="in"><span class="km">220+ km · 5 hr</span><h3>Dholavira</h3><p class="fact">Harappan city, a UNESCO World Heritage Site.</p><button type="button" data-p="Dholavira">+ Add</button></div></div>
-<div class="pl"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Prag_Mahal_Bhuj.jpg?width=800" alt="Prag Mahal palace and clock tower, Bhuj" onerror="this.remove()"><div class="in"><span class="km">Bhuj city</span><h3>Prag Mahal</h3><p class="fact">1860s Italian Gothic palace with a tall clock tower.</p><button type="button" data-p="Bhuj local">+ Add</button></div></div>
-<div class="pl"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Aina_Mahal.jpg?width=800" alt="Inside Aina Mahal, the Palace of Mirrors, Bhuj" onerror="this.remove()"><div class="in"><span class="km">Bhuj city</span><h3>Aina Mahal</h3><p class="fact">The 18th-century Palace of Mirrors.</p><button type="button" data-p="Bhuj local">+ Add</button></div></div>
+<div class="pl"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Prag_Mahal_Bhuj.jpg?width=800" alt="Prag Mahal palace and clock tower, Bhuj" onerror="this.remove()"><div class="in"><span class="km">Bhuj City</span><h3>Prag Mahal</h3><p class="fact">1860s Italian Gothic palace with a tall clock tower.</p><button type="button" data-p="Bhuj local">+ Add</button></div></div>
+<div class="pl"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Aina_Mahal.jpg?width=800" alt="Inside Aina Mahal, the Palace of Mirrors, Bhuj" onerror="this.remove()"><div class="in"><span class="km">Bhuj City</span><h3>Aina Mahal</h3><p class="fact">The 18th-century Palace of Mirrors.</p><button type="button" data-p="Bhuj local">+ Add</button></div></div>
 <div class="pl"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/VIJAYA-VILAS_palace.jpg?width=800" alt="Vijay Vilas Palace, Mandvi" onerror="this.remove()"><div class="in"><span class="km">60 km · 1.5 hr</span><h3>Vijay Vilas Palace</h3><p class="fact">Royal summer palace by the sea at Mandvi.</p><button type="button" data-p="Mandvi">+ Add</button></div></div>
 <div class="pl"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mandvi_beach_sunset.jpg?width=800" alt="Sunset at Mandvi beach" onerror="this.remove()"><div class="in"><span class="km">60 km · 1.5 hr</span><h3>Mandvi Beach</h3><p class="fact">Sunsets, camel rides and the old shipyard.</p><button type="button" data-p="Mandvi">+ Add</button></div></div>
 </div>
@@ -667,7 +667,7 @@ pxI.addEventListener('focus',()=>pxI.select());
 pxI.addEventListener('blur',()=>{const n=parseInt(pxI.value,10);S.pax=n>=1?Math.min(200,n):S.pax;pxI.value=S.pax;render()});
 pxI.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pxI.blur()}});
 $('#cars').addEventListener('click',e=>{const b=e.target.closest('.car');if(!b)return;S.car=b.dataset.c;S.auto=false;render()});
-$$('.tabs button').forEach(b=>b.onclick=()=>{S.t=b.dataset.t;if(S.t==='day')S.days=1;else if(S.days<2)S.days=3;if(S.t==='amd')$('#pickup').value='Ahmedabad';else if($('#pickup').value==='Ahmedabad')$('#pickup').value='Bhuj city';render()});
+$$('.tabs button').forEach(b=>b.onclick=()=>{S.t=b.dataset.t;if(S.t==='day')S.days=1;else if(S.days<2)S.days=3;if(S.t==='amd')$('#pickup').value='Ahmedabad';else if($('#pickup').value==='Ahmedabad')$('#pickup').value='Bhuj City';render()});
 document.querySelector('.tab-ow').addEventListener('click',()=>fire('oneway_tab',{}));
 $('#pickup').onchange=e=>{if(e.target.value==='Ahmedabad')S.t='amd';else if(S.t==='amd')S.t='tour';render()};
 dt.onchange=render;
@@ -703,7 +703,7 @@ $('#again').onclick=()=>{$('#ok').style.display='none';$('#f').style.display='bl
 const R=[["Bhuj","Ahmedabad","330 km · 6 hr"],["Bhuj","Rajkot","240 km · 5 hr"],["Bhuj","Gandhidham","55 km · 1 hr"],["Bhuj","Mandvi","60 km · 1.5 hr"],["Bhuj","Airport / Station","Local · 20 min"]];
 const ic='<svg viewBox="0 0 24 24" fill="none" stroke="#14161c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>';
 const g=document.getElementById('owg');if(!g)return;
-const nm=x=>x==="Airport / Station"?"Bhuj airport / railway station":x;
+const nm=x=>x==="Airport / Station"?"Bhuj Airport / Railway Station":x;
 const msg=(f,t)=>"Hi KutchCab, I need a one-way cab from "+nm(f)+" to "+nm(t)+". Please send the price.";
 g.innerHTML=R.map((r,i)=>'<div class="ow" data-i="'+i+'"><div class="ow-r"><div><small>From</small><b class="of">'+r[0]+'</b></div><span class="ow-l"><button type="button" class="ow-sw" aria-label="Flip direction">'+ic+'</button></span><div class="ow-to"><small>To</small><b class="ot">'+r[1]+'</b></div></div><div class="ow-f"><span>'+r[2]+'</span><a class="ow-go" href="#" target="_blank" rel="noopener">Get price →</a></div></div>').join('')
 +'<div class="ow ow-x"><b>Other city?</b><p>Any one-way route from or to Bhuj.</p><div class="ow-f" style="border:0;padding:0;width:100%"><a class="ow-go" href="#" target="_blank" rel="noopener" data-msg="Hi KutchCab, I need a one-way cab. From: ___ To: ___ Date: ___">Ask on WhatsApp →</a></div></div>';
@@ -720,7 +720,7 @@ if(P==='ahm'||P==='bhuj'){
 if(P==='ahm')dir('Ahmedabad','Bhuj');
 A.classList.add('ow-me');A.insertAdjacentHTML('afterbegin','<em class="ow-tag">Your route</em>');
 fire('oneway_route',{route:P});
-try{S.t='ow';S.days=1;S.places=new Set();S.owTo=P==='ahm'?'BHUJ':'AMD';const AM=['Ahmedabad airport','Ahmedabad railway station','Ahmedabad city','Gandhinagar','Other'],BH=['Bhuj city','Bhuj airport','Bhuj railway station','Other'],op=(e,l)=>e.innerHTML=l.map(x=>'<option>'+x+'</option>').join('');op($('#pickup'),P==='ahm'?AM:BH);op($('#drop'),P==='ahm'?BH:AM);$('#custom').value=P==='ahm'?'One way: Ahmedabad to Bhuj':'One way: Bhuj to Ahmedabad';render()}catch(e){}
+try{S.t='ow';S.days=1;S.places=new Set();S.owTo=P==='ahm'?'BHUJ':'AMD';const AM=['Ahmedabad Airport','Ahmedabad Railway Station','Ahmedabad City','Gandhinagar','Other'],BH=['Bhuj City','Bhuj Airport','Bhuj Railway Station','Other'],op=(e,l)=>e.innerHTML=l.map(x=>'<option>'+x+'</option>').join('');op($('#pickup'),P==='ahm'?AM:BH);op($('#drop'),P==='ahm'?BH:AM);$('#custom').value=P==='ahm'?'One way: Ahmedabad to Bhuj':'One way: Bhuj to Ahmedabad';render()}catch(e){}
 const go=()=>{const o=document.getElementById('book');if(o)o.scrollIntoView({block:'start',behavior:'instant'})};
 go();addEventListener('load',go);
 }else if(typeof GEO!=='undefined'){GEO.then(x=>{if(/ahmedabad|gandhinagar/i.test((x&&x.city)||''))dir('Ahmedabad','Bhuj')})}
