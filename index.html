@@ -627,7 +627,7 @@ $('#custom').addEventListener('input',()=>render());
 $('#cars').innerHTML=CARS.map(c=>`<button type="button" class="car" role="radio" data-c="${c.id}"><b>${c.id}</b><span>${c.sub}</span></button>`).join('');
 const PRI=["White Rann","Dholavira","Road to Heaven","Kalo Dungar","Mandvi","Mata no Madh","Narayan Sarovar","Bhujodi","Bhuj local"];
 const short={"White Rann":"WHITE RANN","Kalo Dungar":"KALO DUNGAR","Road to Heaven":"HEAVEN","Dholavira":"DHOLAVIRA","Mandvi":"MANDVI","Mata no Madh":"MADH","Bhuj local":"BHUJ","Bhujodi":"BHUJODI","Narayan Sarovar":"SAROVAR"};
-const TYPE={tour:'Kutch tour',day:'Day trip',amd:'Tour from Ahmedabad'};
+const TYPE={tour:'Kutch tour',day:'Day trip',amd:'Tour from Ahmedabad',ow:'One way cab'};
 const dt=$('#date'),t0=new Date();t0.setDate(t0.getDate()+7);dt.value=t0.toISOString().slice(0,10);dt.min=new Date().toISOString().slice(0,10);
 const fmt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 function render(){
@@ -637,11 +637,12 @@ function render(){
   const sc=CARS.find(c=>c.id===S.car);$('#carLine').innerHTML='🚗 <b>'+S.car+'</b> ('+sc.sub+') for '+S.pax+(S.pax>1?' people':' person')+(S.pax>56?' · '+Math.ceil(S.pax/56)+' buses':'')+' · change in next step';
   $('#carHint').textContent=S.pax+' travellers → '+sug+' fits';
   $$('[data-p]').forEach(b=>{const on=S.places.has(b.dataset.p);b.setAttribute('aria-pressed',on);if(b.closest('.pl')&&!b.closest('.mchips'))b.textContent=on?'✓ Added':'+ Add'});
-  $('#daysF').style.display=S.t==='day'?'none':'';$('#paxF').classList.toggle('full',S.t==='day');
+  $('#daysF').style.display=(S.t==='day'||S.t==='ow')?'none':'';$('#paxF').classList.toggle('full',S.t==='day'||S.t==='ow');
   $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.t));
   const pk=$('#pickup').value;$('#tkFrom').textContent=pk==='Ahmedabad'?'AMD':pk==='Gandhidham'?'GIM':'BHUJ';
   const ps=[...S.places];const main=PRI.find(p=>S.places.has(p));$('#tkTo').innerHTML='<span class="tt">'+(main?short[main]:'KUTCH')+'</span>';$('#tkToL').innerHTML='To'+(main&&ps.length>1?' <em class="mr">+'+(ps.length-1)+' more</em>':'');
-  $('#tkDays').textContent=S.days+(S.days>1?' DAYS':' DAY');
+  if(S.t==='ow'&&S.owTo){$('#tkTo').innerHTML='<span class="tt">'+S.owTo+'</span>';$('#tkToL').innerHTML='To'}
+  $('#tkDays').textContent=S.t==='ow'?'ONE WAY':S.days+(S.days>1?' DAYS':' DAY');
   $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===S.step));
   $$('.prog li').forEach(l=>{const g=+l.dataset.g;l.classList.toggle('on',g===S.step);l.classList.toggle('done',g<S.step)});
   $('#sum').innerHTML=`<b>${TYPE[S.t]}</b> · ${fmt(dt.value)} · ${S.days} day${S.days>1?'s':''} · ${S.pax} people<br><b>${S.car}</b> · ${ps.join(', ')||'Places: not sure yet'}${$('#custom').value.trim()?'<br>✎ '+$('#custom').value.trim().replace(/</g,'&lt;'):''} <button type="button" data-next="1">Edit</button>`;
@@ -715,7 +716,8 @@ if(P==='ahm'||P==='bhuj'){
  if(P==='ahm')dir('Ahmedabad','Bhuj');
  A.classList.add('ow-me');A.insertAdjacentHTML('afterbegin','<em class="ow-tag">Your route</em>');
  fire('oneway_route',{route:P});
- const go=()=>{const o=document.getElementById('oneway');if(o)o.scrollIntoView({block:'start'})};
+ try{S.t='ow';S.days=1;S.places=new Set();S.owTo=P==='ahm'?'BHUJ':'AMD';$('#pickup').value=P==='ahm'?'Ahmedabad':'Bhuj city';$('#custom').value=P==='ahm'?'One way: Ahmedabad to Bhuj':'One way: Bhuj to Ahmedabad';render()}catch(e){}
+ const go=()=>{const o=document.getElementById('book');if(o)o.scrollIntoView({block:'start'})};
  if(document.readyState==='complete')setTimeout(go,150);else addEventListener('load',()=>setTimeout(go,150));
 }else if(typeof GEO!=='undefined'){GEO.then(x=>{if(/ahmedabad|gandhinagar/i.test((x&&x.city)||''))dir('Ahmedabad','Bhuj')})}
 })();
