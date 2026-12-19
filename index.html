@@ -616,7 +616,7 @@ const fire=(e,x)=>{window.dataLayer=window.dataLayer||[];dataLayer.push(Object.a
 const GEO=(()=>{try{const c=sessionStorage.getItem('kc_geo');if(c)return Promise.resolve(JSON.parse(c))}catch(e){}return Promise.race([fetch('https://ipapi.co/json/').then(r=>r.json()).then(j=>{const g={city:j.city||'',state:j.region||'',country:j.country_name||''};try{sessionStorage.setItem('kc_geo',JSON.stringify(g))}catch(e){}return g}),new Promise(r=>setTimeout(()=>r({}),2500))]).catch(()=>({}))})();
 track.device=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop';track.page=location.pathname;
 const send=(sheet,o)=>{if(!CONFIG.sheetUrl)return;GEO.then(g=>post(sheet,Object.assign({},o,g)))};
-const post=(sheet,o)=>{const fd=new FormData();fd.append('sheet',sheet);Object.entries(Object.assign({},o,track)).forEach(([k,v])=>fd.append(k,v));fetch(CONFIG.sheetUrl,{method:'POST',body:fd,mode:'no-cors'}).catch(()=>{})};
+const post=(sheet,o)=>{const fd=new FormData();fd.append('sheet',sheet);Object.entries(Object.assign({},o,track)).forEach(([k,v])=>fd.append(k,v));fetch(CONFIG.sheetUrl,{method:'POST',body:fd,mode:'no-cors'}).catch(()=>{});if(sheet==='leads'&&window.kcP)kcP(o)};
 $$('.js-call').forEach(a=>{a.href="tel:+"+CONFIG.phone;a.addEventListener('click',()=>{fire('call_click');send('clicks',{type:'call',button:a.dataset.btn||'page'})})});
 $$('.js-phone-text').forEach(a=>a.textContent=CONFIG.phoneText);
 $$('.js-wa').forEach(a=>{const m=a.dataset.msg||"Hi KutchCab, I want a price for a Kutch trip.";a.href=wa(m);a.target="_blank";a.rel="noopener";a.addEventListener('click',()=>{fire('whatsapp_click',{button:a.dataset.btn||'page'});send('clicks',{type:'whatsapp',button:a.dataset.btn||'page'})})});
@@ -726,5 +726,6 @@ go();addEventListener('load',go);
 }else if(typeof GEO!=='undefined'){GEO.then(x=>{if(/ahmedabad|gandhinagar/i.test((x&&x.city)||''))dir('Ahmedabad','Bhuj')})}
 })();
 </script>
+<script src="/kc-portal.js" defer></script>
 </body>
 </html>
